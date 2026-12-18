@@ -1,15 +1,6 @@
-'''
-Module      : astype
-Description : Force column type conversions in the pipeline for Gurita
-Copyright   : (c) Bernie Pope, 16 Oct 2019-2021
-License     : MIT
-Maintainer  : bjpope@unimelb.edu.au 
-Portability : POSIX
-'''
-
-
 import pandas as pd
 from gurita.command_base import CommandBase
+
 
 class Astype(CommandBase, name="astype"):
     name = "astype"
@@ -28,25 +19,25 @@ class Astype(CommandBase, name="astype"):
         and named arguments (e.g., astype --column patient_group --type categorical).
         """
         parser = self.parser
-        
+
         # Named arguments
         parser.add_argument(
-            '-c', '--column', 
-            dest='named_columns', 
-            action='append', 
+            '-c', '--column',
+            dest='named_columns',
+            action='append',
             help='Target column name (can be specified multiple times)'
         )
         parser.add_argument(
-            '-t', '--type', 
-            dest='target_type_named', 
-            choices=['categorical', 'numerical', 'datetime'],
+            '-t', '--type',
+            dest='target_type_named',
+            choices=['categorical', 'numerical', 'datetime', 'boolean'],
             help='Target data type (named)'
         )
 
         # Catch all remaining positional arguments
         parser.add_argument(
-            'pos_args', 
-            nargs='*', 
+            'pos_args',
+            nargs='*',
             help='Positional columns followed by target data type'
         )
 
@@ -62,7 +53,7 @@ class Astype(CommandBase, name="astype"):
 
         # 3. Parse positional arguments robustly
         # If target_type not set via flags, check if the last positional arg is a valid type
-        valid_types = {'categorical', 'numerical', 'datetime'}
+        valid_types = {'categorical', 'numerical', 'datetime', 'boolean'}
         pos_args = parsed_args.pos_args
 
         if pos_args:
@@ -72,7 +63,21 @@ class Astype(CommandBase, name="astype"):
             else:
                 cols = pos_args
             self.columns.extend(cols)
-            
+
+    def _to_boolean(self, series):
+        bool_map = {
+            'true': True, '1': True, 'yes': True, 'y': True, 't': True,
+            'false': False, '0': False, 'no': False, 'n': False, 'f': False,
+        }
+        if pd.api.types.is_bool_dtype(series):
+            return series.astype('boolean')
+        if pd.api.types.is_numeric_dtype(series):
+            return series.map({1: True, 0: False, 1.0: True, 0.0: False}).astype('boolean')
+        normalized = series.astype(str).str.strip().str.lower()
+        mapped = normalized.map(bool_map)
+        mapped[series.isna()] = pd.NA
+        return mapped.astype('boolean')
+
     def run(self, df):
         """
         Convert specified columns to a target type with robust error handling (errors='coerce').
@@ -90,4 +95,6 @@ class Astype(CommandBase, name="astype"):
                 elif self.target_type == 'datetime':
                     # Convert to datetime, forcing unconvertible values to NaT (NaN)
                     df[col] = pd.to_datetime(df[col], errors='coerce')
+                elif self.target_type == 'boolean':
+                    df[col] = self._to_boolean(df[col])
         return df

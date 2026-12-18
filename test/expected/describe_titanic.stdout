@@ -1,38 +1,29 @@
-          survived      pclass   sex         age       sibsp       parch  \
-count   891.000000  891.000000   891  714.000000  891.000000  891.000000   
-unique         NaN         NaN     2         NaN         NaN         NaN   
-top            NaN         NaN  male         NaN         NaN         NaN   
-freq           NaN         NaN   577         NaN         NaN         NaN   
-mean      0.383838    2.308642   NaN   29.699118    0.523008    0.381594   
-std       0.486592    0.836071   NaN   14.526497    1.102743    0.806057   
-min       0.000000    1.000000   NaN    0.420000    0.000000    0.000000   
-25%       0.000000    2.000000   NaN   20.125000    0.000000    0.000000   
-50%       0.000000    3.000000   NaN   28.000000    0.000000    0.000000   
-75%       1.000000    3.000000   NaN   38.000000    1.000000    0.000000   
-max       1.000000    3.000000   NaN   80.000000    8.000000    6.000000   
+         survived    pclass   sex        age     sibsp     parch       fare  \
+missing         0         0     0        177         0         0          0   
+dtype       int64     int64   str    float64     int64     int64    float64   
+count       891.0     891.0   891      714.0     891.0     891.0      891.0   
+unique        NaN       NaN     2        NaN       NaN       NaN        NaN   
+top           NaN       NaN  male        NaN       NaN       NaN        NaN   
+freq          NaN       NaN   577        NaN       NaN       NaN        NaN   
+mean     0.383838  2.308642   NaN  29.699118  0.523008  0.381594  32.204208   
+std      0.486592  0.836071   NaN  14.526497  1.102743  0.806057  49.693429   
+min           0.0       1.0   NaN       0.42       0.0       0.0        0.0   
+25%           0.0       2.0   NaN     20.125       0.0       0.0     7.9104   
+50%           0.0       3.0   NaN       28.0       0.0       0.0    14.4542   
+75%           1.0       3.0   NaN       38.0       1.0       0.0       31.0   
+max           1.0       3.0   NaN       80.0       8.0       6.0   512.3292   
 
-              fare embarked  class  who adult_male deck  embark_town alive  \
-count   891.000000      889    891  891        891  203          889   891   
-unique         NaN        3      3    3          2    7            3     2   
-top            NaN        S  Third  man       True    C  Southampton    no   
-freq           NaN      644    491  537        537   59          644   549   
-mean     32.204208      NaN    NaN  NaN        NaN  NaN          NaN   NaN   
-std      49.693429      NaN    NaN  NaN        NaN  NaN          NaN   NaN   
-min       0.000000      NaN    NaN  NaN        NaN  NaN          NaN   NaN   
-25%       7.910400      NaN    NaN  NaN        NaN  NaN          NaN   NaN   
-50%      14.454200      NaN    NaN  NaN        NaN  NaN          NaN   NaN   
-75%      31.000000      NaN    NaN  NaN        NaN  NaN          NaN   NaN   
-max     512.329200      NaN    NaN  NaN        NaN  NaN          NaN   NaN   
-
-       alone  
-count    891  
-unique     2  
-top     True  
-freq     537  
-mean     NaN  
-std      NaN  
-min      NaN  
-25%      NaN  
-50%      NaN  
-75%      NaN  
-max      NaN  
+        embarked  class  who adult_male deck  embark_town alive alone  
+missing        2      0    0          0  688            2     0     0  
+dtype        str    str  str       bool  str          str   str  bool  
+count        889    891  891        891  203          889   891   891  
+unique         3      3    3          2    7            3     2     2  
+top            S  Third  man       True    C  Southampton    no  True  
+freq         644    491  537        537   59          644   549   537  
+mean         NaN    NaN  NaN        NaN  NaN          NaN   NaN   NaN  
+std          NaN    NaN  NaN        NaN  NaN          NaN   NaN   NaN  
+min          NaN    NaN  NaN        NaN  NaN          NaN   NaN   NaN  
+25%          NaN    NaN  NaN        NaN  NaN          NaN   NaN   NaN  
+50%          NaN    NaN  NaN        NaN  NaN          NaN   NaN   NaN  
+75%          NaN    NaN  NaN        NaN  NaN          NaN   NaN   NaN  
+max          NaN    NaN  NaN        NaN  NaN          NaN   NaN   NaN  

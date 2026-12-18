@@ -76,8 +76,6 @@ astype              Force column type conversions
     -------------------
 
     describe            Show summary information about the input data set.
-    dtype               Show the data type of every column, or specified columns.
-    info                Show a concise summary of the dataset including rows, columns, non-null counts, and dtypes.
     pretty              Pretty print a fragment of the data set.
 
 astype              Force column type conversions
